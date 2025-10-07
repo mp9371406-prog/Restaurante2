@@ -1,0 +1,130 @@
+<div class="container mt-4">
+  <!-- Header del Menú -->
+  <div class="text-center mb-4">
+    <h1 class="display-4 fw-bold text-primary">🍔 Menú del Restaurante</h1>
+    <p class="lead text-muted">Selecciona una categoría y descubre nuestros deliciosos platos</p>
+    <button class="btn btn-outline-primary mb-3" routerLink="/">
+      ← Volver al Inicio
+    </button>
+  </div>
+
+  <!-- Navegación de Categorías -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        @for (category of categories; track category) {
+          <button 
+            class="btn category-btn"
+            [class.btn-primary]="activeCategory() === category"
+            [class.btn-outline-primary]="activeCategory() !== category"
+            (click)="setCategory(category)">
+            @switch (category) {
+              @case ('hamburguesas') { 🍔 Hamburguesas }
+              @case ('pizzas') { 🍕 Pizzas }
+              @case ('bebidas') { 🥤 Bebidas }
+              @case ('postres') { 🍰 Postres }
+            }
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Contador de Items en Categoría -->
+  <div class="row mb-3">
+    <div class="col-12">
+      <div class="alert alert-info">
+        <strong>
+          @switch (activeCategory()) {
+            @case ('hamburguesas') { 🍔 }
+            @case ('pizzas') { 🍕 }
+            @case ('bebidas') { 🥤 }
+            @case ('postres') { 🍰 }
+          }
+          Mostrando {{ getActiveItems().length }} productos
+        </strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grid de Productos -->
+  <div class="row g-4">
+    @for (item of getActiveItems(); track item.id) {
+      <div class="col-xl-4 col-lg-6 col-md-6">
+        <div class="card h-100 shadow-sm product-card">
+          <img 
+            [src]="item.image" 
+            [alt]="item.name" 
+            class="card-img-top"
+            style="height: 250px; object-fit: cover;">
+          
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title text-primary">{{ item.name }}</h5>
+            <p class="card-text text-muted flex-grow-1">{{ item.description }}</p>
+            
+            <!-- Ingredientes -->
+            @if (item.ingredients) {
+              <div class="mb-2">
+                <small class="text-muted">
+                  <strong>Ingredientes:</strong> {{ item.ingredients.join(', ') }}
+                </small>
+              </div>
+            }
+
+            <!-- Tamaños para bebidas -->
+            @if (item.sizes) {
+              <div class="mb-2">
+                <small class="text-muted">
+                  <strong>Tamaños:</strong> {{ item.sizes.join(', ') }}
+                </small>
+              </div>
+            }
+
+            <!-- Sabores para postres -->
+            @if (item.flavors) {
+              <div class="mb-2">
+                <small class="text-muted">
+                  <strong>Sabores:</strong> {{ item.flavors.join(', ') }}
+                </small>
+              </div>
+            }
+
+            <!-- Extras para postres -->
+            @if (item.extras) {
+              <div class="mb-2">
+                <small class="text-muted">
+                  <strong>Extras:</strong> {{ item.extras.join(', ') }}
+                </small>
+              </div>
+            }
+
+            <!-- Precio y Botón -->
+            <div class="mt-auto">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="h5 text-success mb-0">{{ formatPrice(item.price) }}</span>
+                <button 
+                  class="btn btn-primary"
+                  (click)="addToCart(item)">
+                  🛒 Agregar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Footer del Menú -->
+  <div class="row mt-5">
+    <div class="col-12 text-center">
+      <div class="bg-light p-4 rounded">
+        <h4>🚚 Servicio a Domicilio Disponible</h4>
+        <p class="mb-2">¿No puedes venir? ¡Llevamos tu pedido hasta tu casa!</p>
+        <button class="btn btn-success btn-lg">
+          📞 Ordenar por Teléfono: +595 21 123 4567
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
